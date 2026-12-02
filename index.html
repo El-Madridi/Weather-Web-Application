@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Weather TASK</title>
+  <link rel="stylesheet" href="css/all.min.css" />
+  <link rel="stylesheet" href="css/bootstrap.min.css" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+
+<body>
+
+  <!-- ===== Start The First Section (Navbar) ===== -->
+  <section>
+    <nav class="navbar md:navbar-expand bg-1">
+      <div class="container">
+        <div class="logo">
+          <img src="./images/My Logo.jpg" alt="Logo_Weather">
+        </div>
+        <dialog class="drawer drawer-end" id="navbarDrawer" aria-labelledby="navbarDrawerLabel">
+          <div class="drawer-body mb-2 ms-auto md:mb-0">
+            <ul class="nav navbar-nav me-auto">
+              <li class="nav-item">
+                <a class="nav-link active" aria-current="page" href="#">Home</a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link" href="#">News</a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link disabled" aria-disabled="true">Live Cameras</a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link disabled" aria-disabled="true">Photos</a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link disabled" aria-disabled="true">Contact</a>
+              </li>
+            </ul>
+          </div>
+        </dialog>
+      </div>
+    </nav>
+  </section>
+  <!-- ===== End The First Section ===== -->
+
+
+  <!-- ===== Start The Second Section (Weather) ===== -->
+  <section class="container-fluid min-vh-100 d-flex flex-column justify-content-center align-items-center"
+    style="
+      background-image:
+        linear-gradient(rgba(6, 19, 34, 0.5), rgba(6, 19, 34, 0.5)),
+        url('./images/Cover.jpg');
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      background-color: #061322;
+      color: #ffffff;
+    ">
+
+    <div class="container d-flex flex-column align-items-center">
+
+      <!-- Search -->
+      <form id="searchForm" class="d-flex gap-2 w-75 mb-4" role="search">
+        <input id="searchInput" class="form-control" type="search" placeholder="Search city" aria-label="Search city">
+        <button class="btn btn-outline-secondary" type="reset">X</button>
+        <button class="btn btn-primary" type="submit">Search</button>
+      </form>
+
+      <!-- City name + status -->
+      <h3 id="locationName" class="mb-2 text-center"></h3>
+      <p id="statusMsg" class="text-center text-warning mb-3" role="status"></p>
+
+      <!-- Weather + day navigation -->
+      <div class="w-100 d-flex align-items-center gap-2 gap-md-3">
+
+        <button id="prevBtn" type="button"
+          class="btn btn-outline-light rounded-circle flex-shrink-0 d-flex align-items-center justify-content-center"
+          style="width: 44px; height: 44px;" aria-label="Previous day" disabled>
+          <i class="fa-solid fa-chevron-left"></i>
+        </button>
+
+        <div class="flex-grow-1" style="min-width: 0;">
+          <!-- Row 1: Titles -->
+          <div class="row row-cols-3 g-2 g-md-3 text-center mb-3" id="dayTitles"></div>
+          <!-- Row 2: Weather cards -->
+          <div class="row row-cols-3 g-2 g-md-3 mb-3" id="weatherCards"></div>
+          <!-- Row 3: Dates -->
+          <div class="row row-cols-3 g-2 g-md-3 text-center" id="dayDates"></div>
+        </div>
+
+        <button id="nextBtn" type="button"
+          class="btn btn-outline-light rounded-circle flex-shrink-0 d-flex align-items-center justify-content-center"
+          style="width: 44px; height: 44px;" aria-label="Next day" disabled>
+          <i class="fa-solid fa-chevron-right"></i>
+        </button>
+
+      </div>
+
+      <small class="mt-4 opacity-75">
+        Photos provided by
+        <a href="https://pixabay.com" target="_blank" rel="noopener" class="text-white">Pexels</a>
+      </small>
+
+    </div>
+  </section>
+  <!-- ===== End The Second Section ===== -->
+
+
+  <!-- ===== Start The Last Section (Footer) ===== -->
+  <footer class="signature-wrap">
+
+    <div class="signature">
+      <span class="signature-label">Designed &amp; Built by</span>
+      <span class="signature-name">Abdelrahman Hamdy</span>
+
+      <span class="signature-divider"></span>
+
+      <a href="https://github.com/El-Madridi" target="_blank" rel="noopener"
+        class="signature-icon github" aria-label="GitHub">
+        <i class="fa-brands fa-github"></i>
+      </a>
+      <a href="https://www.linkedin.com/in/abdelrahman-hamdy-9emd" target="_blank" rel="noopener"
+        class="signature-icon linkedin" aria-label="LinkedIn">
+        <i class="fa-brands fa-linkedin-in"></i>
+      </a>
+    </div>
+
+    <p class="copyright">
+      &copy; <span id="copyright-year">2026</span> Abdelrahman Hamdy.
+      Designed by <a href="https://github.com/El-Madridi" target="_blank" rel="noopener">Abdelrahman Hamdy</a>.
+      All rights reserved.
+    </p>
+
+  </footer>
+  <!-- ===== End The Last Section ===== -->
+
+  <script type="module" src="js/bootstrap.bundle.min.js"></script>
+  <script src="js/main.js" defer></script>
+</body>
+
+</html>

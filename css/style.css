@@ -1,0 +1,153 @@
+#fsec1 {
+  background-image:
+    linear-gradient(rgba(6, 19, 34, 0.5), rgba(6, 19, 34, 0.5)),
+    url("../images/Cover.jpg");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-color: #061322;
+  color: #ffffff;
+}
+.navbar {
+  min-height: 80px;
+}
+
+.bg-1 {
+  background-color: rgb(6, 19, 34) !important;
+}
+
+.logo {
+  height: 80px;
+  display: flex;
+  align-items: center;
+}
+
+.logo img {
+  height: 80px;
+  width: auto;
+  object-fit: contain;
+}
+
+.navbar-nav .nav-link {
+  font-size: 18px;
+  font-weight: 500;
+  margin-right: 15px;
+}
+
+/* ====== Signature Section ====== */
+.signature-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+  padding: 2rem 1rem;
+  background: #061322;
+  color: #fff;
+}
+
+.signature {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  padding: 0.6rem 1.25rem;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.35);
+  transition:
+    transform 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+.signature:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 40px rgba(77, 163, 255, 0.25);
+}
+
+.signature-label {
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.6);
+}
+
+.signature-name {
+  font-weight: 700;
+  font-size: 1rem;
+  letter-spacing: 0.03em;
+  background: linear-gradient(90deg, #4da3ff, #a78bfa, #4da3ff);
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: shine 4s linear infinite;
+}
+
+@keyframes shine {
+  to {
+    background-position: 200% center;
+  }
+}
+
+.signature-divider {
+  width: 1px;
+  height: 22px;
+  background: rgba(255, 255, 255, 0.25);
+}
+
+/* Icons */
+.signature-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  font-size: 1.4rem;
+  text-decoration: none;
+  background: #1c1e2b;
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+  transition:
+    transform 0.3s ease,
+    box-shadow 0.3s ease,
+    background 0.3s ease;
+}
+
+.signature-icon.github,
+.signature-icon.linkedin {
+  color: #1da1f2;
+}
+
+.signature-icon:hover {
+  transform: translateY(-4px);
+  background: #232637;
+  box-shadow: 0 8px 20px rgba(29, 161, 242, 0.35);
+}
+
+/* Copyright */
+.copyright {
+  margin: 0;
+  font-size: 0.8rem;
+  letter-spacing: 0.03em;
+  text-align: center;
+  color: rgba(255, 255, 255, 0.55);
+}
+
+.copyright a {
+  color: rgba(255, 255, 255, 0.85);
+  text-decoration: none;
+  border-bottom: 1px dashed rgba(255, 255, 255, 0.4);
+  transition:
+    color 0.3s ease,
+    border-color 0.3s ease;
+}
+
+.copyright a:hover {
+  color: #4da3ff;
+  border-color: #4da3ff;
+}
