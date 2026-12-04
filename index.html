@@ -4,139 +4,133 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Weather TASK</title>
+  <meta name="description" content="Check the weather forecast for any city: today, tomorrow and beyond." />
+  <meta name="theme-color" content="#061322" />
+  <script>
+    (function () {
+      var saved = null;
+      try { saved = localStorage.getItem("theme"); } catch (e) { }
+      var light = window.matchMedia("(prefers-color-scheme: light)").matches;
+      document.documentElement.dataset.theme = saved || (light ? "light" : "dark");
+    })();
+  </script>
+  <title>Weather Forecast | Abdelrahman Hamdy</title>
+  <link rel="icon" href="images/My%20Logo.jpg" />
   <link rel="stylesheet" href="css/all.min.css" />
   <link rel="stylesheet" href="css/bootstrap.min.css" />
   <link rel="stylesheet" href="css/style.css" />
 </head>
 
 <body>
+  <a class="skip-link" href="#main">Skip to content</a>
 
   <!-- ===== Start The First Section (Navbar) ===== -->
-  <section>
-    <nav class="navbar md:navbar-expand bg-1">
+  <header id="top" class="bg-1">
+    <nav class="site-nav" aria-label="Main">
       <div class="container">
-        <div class="logo">
-          <img src="./images/My Logo.jpg" alt="Logo_Weather">
-        </div>
-        <dialog class="drawer drawer-end" id="navbarDrawer" aria-labelledby="navbarDrawerLabel">
-          <div class="drawer-body mb-2 ms-auto md:mb-0">
-            <ul class="nav navbar-nav me-auto">
-              <li class="nav-item">
-                <a class="nav-link active" aria-current="page" href="#">Home</a>
-              </li>
-              <li class="nav-item">
-                <a class="nav-link" href="#">News</a>
-              </li>
-              <li class="nav-item">
-                <a class="nav-link disabled" aria-disabled="true">Live Cameras</a>
-              </li>
-              <li class="nav-item">
-                <a class="nav-link disabled" aria-disabled="true">Photos</a>
-              </li>
-              <li class="nav-item">
-                <a class="nav-link disabled" aria-disabled="true">Contact</a>
-              </li>
-            </ul>
-          </div>
-        </dialog>
+        <a class="logo" href="#top">
+          <img src="images/My%20Logo.jpg" alt="Back to top" height="80">
+        </a>
+        <button id="themeBtn" class="icon-btn theme-btn" type="button" aria-label="Switch to light mode">
+          <i class="fa-solid fa-sun" aria-hidden="true"></i>
+        </button>
+        <button id="menuBtn" class="icon-btn menu-btn" type="button" aria-controls="siteLinks" aria-expanded="false"
+          aria-label="Menu">
+          <i class="fa-solid fa-bars" aria-hidden="true"></i>
+        </button>
+        <ul id="siteLinks" class="site-links">
+          <li><a class="site-link active" aria-current="page" href="#top">Home</a></li>
+          <li><a id="newsLink" class="site-link" href="https://www.google.com/search?q=Alexandria+Egypt&amp;tbm=nws"
+              target="_blank" rel="noopener">News</a></li>
+          <li><a id="camsLink" class="site-link"
+              href="https://www.youtube.com/results?search_query=Alexandria+Egypt+live+camera&amp;sp=EgJAAQ%253D%253D"
+              target="_blank" rel="noopener">Live Cameras</a></li>
+          <li><a id="photosLink" class="site-link" href="https://www.google.com/search?q=Alexandria+Egypt&amp;udm=2"
+              target="_blank" rel="noopener">Photos</a></li>
+          <li><a class="site-link" href="#contact">Contact</a></li>
+        </ul>
       </div>
     </nav>
-  </section>
+  </header>
   <!-- ===== End The First Section ===== -->
 
 
   <!-- ===== Start The Second Section (Weather) ===== -->
-  <section class="container-fluid min-vh-100 d-flex flex-column justify-content-center align-items-center"
-    style="
-      background-image:
-        linear-gradient(rgba(6, 19, 34, 0.5), rgba(6, 19, 34, 0.5)),
-        url('./images/Cover.jpg');
-      background-size: cover;
-      background-position: center;
-      background-repeat: no-repeat;
-      background-color: #061322;
-      color: #ffffff;
-    ">
+  <main id="main" tabindex="-1">
+    <section id="fsec1" aria-labelledby="pageTitle">
+      <div class="container weather-container">
+        <h1 id="pageTitle" class="visually-hidden">Weather Forecast</h1>
 
-    <div class="container d-flex flex-column align-items-center">
+        <form id="searchForm" class="search-form" role="search">
+          <label for="searchInput" class="visually-hidden">Search city or country</label>
+          <div class="search-box">
+            <input id="searchInput" class="form-control" type="search" placeholder="Search city or country"
+              autocomplete="off" role="combobox" aria-describedby="searchHint" aria-autocomplete="list"
+              aria-controls="suggestions" aria-expanded="false">
+            <ul id="suggestions" class="suggestions" role="listbox" aria-label="City suggestions" hidden></ul>
+            <p id="searchHint" class="search-hint" role="alert"></p>
+          </div>
+          <button class="app-btn app-btn-ghost" type="reset" aria-label="Clear search">
+            <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+          </button>
+          <button class="app-btn app-btn-primary" type="submit">Search</button>
+        </form>
 
-      <!-- Search -->
-      <form id="searchForm" class="d-flex gap-2 w-75 mb-4" role="search">
-        <input id="searchInput" class="form-control" type="search" placeholder="Search city" aria-label="Search city">
-        <button class="btn btn-outline-secondary" type="reset">X</button>
-        <button class="btn btn-primary" type="submit">Search</button>
-      </form>
+        <h2 id="locationName" class="location-name" aria-live="polite"></h2>
+        <p id="cityClock" class="city-clock"></p>
+        <p id="statusMsg" class="status-msg" role="status"></p>
+        <p id="announcer" class="visually-hidden" aria-live="polite"></p>
 
-      <!-- City name + status -->
-      <h3 id="locationName" class="mb-2 text-center"></h3>
-      <p id="statusMsg" class="text-center text-warning mb-3" role="status"></p>
+        <div class="forecast">
+          <button id="prevBtn" type="button" class="day-btn" aria-label="Previous day" aria-disabled="true">
+            <i class="fa-solid fa-chevron-left" aria-hidden="true"></i>
+          </button>
 
-      <!-- Weather + day navigation -->
-      <div class="w-100 d-flex align-items-center gap-2 gap-md-3">
+          <ul id="weatherCards" class="days" aria-label="Daily forecast"></ul>
 
-        <button id="prevBtn" type="button"
-          class="btn btn-outline-light rounded-circle flex-shrink-0 d-flex align-items-center justify-content-center"
-          style="width: 44px; height: 44px;" aria-label="Previous day" disabled>
-          <i class="fa-solid fa-chevron-left"></i>
-        </button>
-
-        <div class="flex-grow-1" style="min-width: 0;">
-          <!-- Row 1: Titles -->
-          <div class="row row-cols-3 g-2 g-md-3 text-center mb-3" id="dayTitles"></div>
-          <!-- Row 2: Weather cards -->
-          <div class="row row-cols-3 g-2 g-md-3 mb-3" id="weatherCards"></div>
-          <!-- Row 3: Dates -->
-          <div class="row row-cols-3 g-2 g-md-3 text-center" id="dayDates"></div>
+          <button id="nextBtn" type="button" class="day-btn" aria-label="Next day" aria-disabled="true">
+            <i class="fa-solid fa-chevron-right" aria-hidden="true"></i>
+          </button>
         </div>
-
-        <button id="nextBtn" type="button"
-          class="btn btn-outline-light rounded-circle flex-shrink-0 d-flex align-items-center justify-content-center"
-          style="width: 44px; height: 44px;" aria-label="Next day" disabled>
-          <i class="fa-solid fa-chevron-right"></i>
-        </button>
-
       </div>
-
-      <small class="mt-4 opacity-75">
-        Photos provided by
-        <a href="https://pixabay.com" target="_blank" rel="noopener" class="text-white">Pexels</a>
-      </small>
-
-    </div>
-  </section>
+    </section>
+  </main>
   <!-- ===== End The Second Section ===== -->
 
 
   <!-- ===== Start The Last Section (Footer) ===== -->
-  <footer class="signature-wrap">
-
+  <footer id="contact" class="signature-wrap" tabindex="-1">
     <div class="signature">
       <span class="signature-label">Designed &amp; Built by</span>
       <span class="signature-name">Abdelrahman Hamdy</span>
-
-      <span class="signature-divider"></span>
-
-      <a href="https://github.com/El-Madridi" target="_blank" rel="noopener"
-        class="signature-icon github" aria-label="GitHub">
-        <i class="fa-brands fa-github"></i>
+      <span class="signature-divider" aria-hidden="true"></span>
+      <a href="https://github.com/El-Madridi" target="_blank" rel="noopener" class="signature-icon github"
+        aria-label="GitHub (opens in a new tab)">
+        <i class="fa-brands fa-github" aria-hidden="true"></i>
       </a>
       <a href="https://www.linkedin.com/in/abdelrahman-hamdy-9emd" target="_blank" rel="noopener"
-        class="signature-icon linkedin" aria-label="LinkedIn">
-        <i class="fa-brands fa-linkedin-in"></i>
+        class="signature-icon linkedin" aria-label="LinkedIn (opens in a new tab)">
+        <i class="fa-brands fa-linkedin-in" aria-hidden="true"></i>
       </a>
     </div>
 
-    <p class="copyright">
-      &copy; <span id="copyright-year">2026</span> Abdelrahman Hamdy.
-      Designed by <a href="https://github.com/El-Madridi" target="_blank" rel="noopener">Abdelrahman Hamdy</a>.
-      All rights reserved.
-    </p>
+    <small class="credit">
+      Photos provided by
+      <a href="https://pixabay.com" target="_blank" rel="noopener">Pixabay</a>.
+      Weather by
+      <a href="https://www.weatherapi.com/" target="_blank" rel="noopener">WeatherAPI.com</a>
+    </small>
 
+
+    <p class="copyright">
+      &copy; <span id="copyright-year">2026</span> Abdelrahman Hamdy —
+      <a href="https://github.com/El-Madridi/Weather-Web-Application" target="_blank" rel="noopener noreferrer">
+        Weather Web Application
+      </a>. All rights reserved.
+    </p>
   </footer>
   <!-- ===== End The Last Section ===== -->
 
-  <script type="module" src="js/bootstrap.bundle.min.js"></script>
   <script src="js/main.js" defer></script>
 </body>
 

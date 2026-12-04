@@ -1,37 +1,436 @@
-#fsec1 {
-  background-image:
-    linear-gradient(rgba(6, 19, 34, 0.5), rgba(6, 19, 34, 0.5)),
-    url("../images/Cover.jpg");
-  background-size: cover;
-  background-position: center;
-  background-repeat: no-repeat;
-  background-color: #061322;
-  color: #ffffff;
+/* ====== Base ====== */
+body {
+  margin: 0;
 }
-.navbar {
-  min-height: 80px;
+
+.skip-link {
+  position: absolute;
+  left: 1rem;
+  top: -4rem;
+  z-index: 2000;
+  padding: 0.5rem 1rem;
+  background: #fff;
+  color: #061322;
+  border-radius: 0.5rem;
+}
+
+.skip-link:focus {
+  top: 1rem;
+}
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible {
+  outline: 3px solid #ffd166;
+  outline-offset: 2px;
+}
+
+/* ====== Themes ====== */
+:root {
+  color-scheme: dark;
+  --page-bg: #061322;
+  --bar-bg: #061322;
+  --overlay: rgba(6, 19, 34, 0.65);
+  --text: #ffffff;
+  --muted: rgba(255, 255, 255, 0.6);
+  --line: rgba(255, 255, 255, 0.6);
+  --ghost-bg: rgba(6, 19, 34, 0.6);
+  --status: #ffd166;
+  --card-bg: #12243a;
+  --card-text: #f1f5f9;
+  --pill-bg: rgba(255, 255, 255, 0.06);
+  --pill-line: rgba(255, 255, 255, 0.2);
+  --name-1: #4da3ff;
+  --name-2: #a78bfa;
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
+  --page-bg: #bae6fd;
+  --bar-bg: #0b4f9c;
+  --overlay: rgba(186, 230, 253, 0.78);
+  --text: #061322;
+  --muted: #4b5a6b;
+  --line: rgba(6, 19, 34, 0.45);
+  --ghost-bg: rgba(255, 255, 255, 0.7);
+  --status: #8a4b00;
+  --card-bg: #ffffff;
+  --card-text: #212529;
+  --pill-bg: #ffffff;
+  --pill-line: rgba(6, 19, 34, 0.18);
+  --name-1: #0b5ed7;
+  --name-2: #6d28d9;
+}
+
+:root[data-theme="light"] main :focus-visible {
+  outline-color: #0b5ed7;
+}
+
+/* ====== Navbar ====== */
+html {
+  scroll-behavior: smooth;
 }
 
 .bg-1 {
-  background-color: rgb(6, 19, 34) !important;
+  background-color: var(--bar-bg);
+  color: #fff;
+}
+
+.site-nav > .container {
+  display: flex;
+  flex-wrap: wrap;
+  padding-top: 0.25rem;
+  padding-bottom: 0.25rem;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0 1rem;
+  min-height: 80px;
 }
 
 .logo {
-  height: 80px;
-  display: flex;
-  align-items: center;
+  display: block;
+  min-width: 0;
 }
 
 .logo img {
-  height: 80px;
+  display: block;
   width: auto;
+  height: clamp(60px, 18vw, 80px);
+  max-width: 100%;
   object-fit: contain;
+  border-radius: 0.75rem;
 }
 
-.navbar-nav .nav-link {
+.theme-btn {
+  margin-left: auto;
+}
+
+.site-links {
+  display: none;
+  width: 100%;
+  margin: 0;
+  padding: 0.5rem 0 1rem;
+  list-style: none;
+}
+
+.site-links.is-open {
+  display: block;
+}
+
+.site-link {
+  display: block;
+  padding: 0.6rem 0;
   font-size: 18px;
   font-weight: 500;
-  margin-right: 15px;
+  text-decoration: none;
+  color: rgba(255, 255, 255, 0.8);
+}
+
+.site-link.active,
+a.site-link:hover {
+  color: #fff;
+}
+
+.icon-btn {
+  width: 44px;
+  height: 44px;
+  flex-shrink: 0;
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  border-radius: 0.5rem;
+  background: transparent;
+  color: #fff;
+  font-size: 1.25rem;
+  cursor: pointer;
+}
+
+@media (min-width: 768px) {
+  .menu-btn {
+    display: none;
+  }
+
+  .theme-btn {
+    order: 1;
+    margin-left: 0;
+  }
+
+  /* .is-open is listed too: a menu left open on a small screen must not stay vertical */
+  .site-links,
+  .site-links.is-open {
+    margin-left: auto;
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    width: auto;
+    padding: 0;
+  }
+}
+
+/* ====== Weather Section ====== */
+#fsec1 {
+  display: flex;
+  align-items: center;
+  min-height: 100vh;
+  min-height: 100svh;
+  padding: 2rem 0;
+  background:
+    linear-gradient(var(--overlay), var(--overlay)),
+    url("../images/Cover.jpg") center / cover no-repeat,
+    var(--page-bg);
+  color: var(--text);
+}
+
+.weather-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.search-form {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.5rem;
+  width: min(100%, 720px);
+  margin-bottom: 1.5rem;
+}
+
+.search-box {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+}
+
+.search-form .form-control {
+  width: 100%;
+  min-height: 44px;
+  background: #fff;
+  color: #111;
+}
+
+.search-form .form-control::placeholder {
+  color: #5c636a;
+}
+
+/* the form has its own clear button */
+.search-form input::-webkit-search-cancel-button {
+  display: none;
+}
+
+.search-form .form-control[aria-invalid="true"] {
+  border: 2px solid #d63384;
+  outline-color: #d63384;
+}
+
+.search-hint {
+  margin: 0.35rem 0 0;
+  font-size: 0.95rem;
+  text-align: left;
+  color: var(--text);
+}
+
+.search-hint:empty {
+  margin: 0;
+}
+
+.suggestions {
+  position: absolute;
+  top: calc(100% + 4px);
+  left: 0;
+  right: 0;
+  z-index: 20;
+  max-height: 260px;
+  overflow-y: auto;
+  margin: 0;
+  padding: 0.25rem 0;
+  list-style: none;
+  border-radius: 0.5rem;
+  background: #fff;
+  color: #212529;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+}
+
+.suggestions li {
+  padding: 0.6rem 0.75rem;
+  cursor: pointer;
+}
+
+.suggestions li:hover,
+.suggestions li[aria-selected="true"] {
+  background: #e7f0fd;
+}
+
+.suggestions small {
+  display: block;
+  color: #5c636a;
+}
+
+.city-clock {
+  min-height: 1.5em;
+  margin: 0;
+  font-size: 1.25rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.app-btn {
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0 1rem;
+  border-radius: 0.5rem;
+  font: inherit;
+  cursor: pointer;
+}
+
+.app-btn-primary {
+  border: 1px solid #0b5ed7;
+  background: #0b5ed7;
+  color: #fff;
+}
+
+.app-btn-ghost {
+  border: 1px solid var(--line);
+  background: var(--ghost-bg);
+  color: var(--text);
+}
+
+.location-name {
+  margin-bottom: 0.5rem;
+  font-size: 1.75rem;
+  text-align: center;
+  color: var(--text);
+}
+
+.status-msg {
+  min-height: 1.5em;
+  text-align: center;
+  color: var(--status);
+}
+
+/* ====== Days ====== */
+.forecast {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  width: 100%;
+}
+
+.days {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1rem;
+  flex: 1;
+  min-width: 0;
+  min-height: 330px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+@media (min-width: 768px) {
+  .days {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.day {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  text-align: center;
+}
+
+.day-title,
+.day-date {
+  margin: 0;
+  color: var(--text);
+}
+
+.day-title {
+  font-size: 1.5rem;
+}
+
+.day-date {
+  font-size: 1.1rem;
+}
+
+.weather-card {
+  position: relative;
+  flex: 1;
+  overflow: hidden;
+  border-radius: 0.75rem;
+  background: var(--card-bg);
+  color: var(--card-text);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.18);
+}
+
+.weather-photo {
+  display: block;
+  width: 100%;
+  height: 160px;
+  object-fit: cover;
+}
+
+.weather-icon {
+  display: block;
+  width: 64px;
+  height: 64px;
+  margin: 0.5rem auto 0;
+}
+
+.has-photo .weather-icon {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 48px;
+  height: 48px;
+  margin: 0.5rem;
+  border-radius: 50%;
+  background: rgba(6, 19, 34, 0.6);
+}
+
+.weather-info {
+  padding: 1rem;
+}
+
+.weather-info p {
+  margin: 0;
+}
+
+.weather-info .condition {
+  margin-bottom: 0.5rem;
+  font-weight: 600;
+}
+
+.day-btn {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border: 1px solid var(--text);
+  border-radius: 50%;
+  background: transparent;
+  color: var(--text);
+  cursor: pointer;
+}
+
+.day-btn:not([aria-disabled="true"]):hover {
+  background: var(--text);
+  color: var(--page-bg);
+}
+
+.day-btn[aria-disabled="true"] {
+  opacity: 0.4;
+  cursor: default;
+}
+
+.credit {
+  margin-top: 1.5rem;
+  text-align: center;
+}
+
+.credit a {
+  color: var(--text);
+  text-decoration: underline;
 }
 
 /* ====== Signature Section ====== */
@@ -41,8 +440,17 @@
   align-items: center;
   gap: 1rem;
   padding: 2rem 1rem;
-  background: #061322;
+  background: var(--bar-bg);
   color: #fff;
+}
+
+/* the footer is dark blue in both themes, so its text stays light */
+.signature-wrap {
+  --muted: rgba(255, 255, 255, 0.8);
+  --pill-bg: rgba(255, 255, 255, 0.1);
+  --pill-line: rgba(255, 255, 255, 0.28);
+  --name-1: #8ecbff;
+  --name-2: #d6ccff;
 }
 
 .signature {
@@ -53,8 +461,8 @@
   gap: 0.75rem;
   padding: 0.6rem 1.25rem;
   border-radius: 999px;
-  background: rgba(255, 255, 255, 0.06);
-  border: 1px solid rgba(255, 255, 255, 0.15);
+  background: var(--pill-bg);
+  border: 1px solid var(--pill-line);
   backdrop-filter: blur(10px);
   -webkit-backdrop-filter: blur(10px);
   box-shadow: 0 8px 32px rgba(0, 0, 0, 0.35);
@@ -72,14 +480,14 @@
   font-size: 0.75rem;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: rgba(255, 255, 255, 0.6);
+  color: var(--muted);
 }
 
 .signature-name {
   font-weight: 700;
   font-size: 1rem;
   letter-spacing: 0.03em;
-  background: linear-gradient(90deg, #4da3ff, #a78bfa, #4da3ff);
+  background: linear-gradient(90deg, var(--name-1), var(--name-2), var(--name-1));
   background-size: 200% auto;
   -webkit-background-clip: text;
   background-clip: text;
@@ -96,7 +504,7 @@
 .signature-divider {
   width: 1px;
   height: 22px;
-  background: rgba(255, 255, 255, 0.25);
+  background: var(--pill-line);
 }
 
 /* Icons */
@@ -118,8 +526,7 @@
     background 0.3s ease;
 }
 
-.signature-icon.github,
-.signature-icon.linkedin {
+.signature-icon {
   color: #1da1f2;
 }
 
@@ -135,7 +542,7 @@
   font-size: 0.8rem;
   letter-spacing: 0.03em;
   text-align: center;
-  color: rgba(255, 255, 255, 0.55);
+  color: var(--muted);
 }
 
 .copyright a {
@@ -150,4 +557,38 @@
 .copyright a:hover {
   color: #4da3ff;
   border-color: #4da3ff;
+}
+
+/* ====== Reduced Motion ====== */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .signature-name {
+    animation: none;
+  }
+
+  .signature,
+  .signature-icon {
+    transition: none;
+  }
+
+  .signature:hover,
+  .signature-icon:hover {
+    transform: none;
+  }
+}
+
+/* ====== Small Screens ====== */
+@media (max-width: 480px) {
+  .signature {
+    border-radius: 1.5rem;
+  }
+
+  /* full-width line, so both icons stay together under the name */
+  .signature-divider {
+    flex-basis: 100%;
+    height: 1px;
+  }
 }
